@@ -1,0 +1,762 @@
+{
+  "app": {
+    "name": "Tunova Desktop",
+    "description": "Win95-style desktop interface for the Tunova music NFT platform",
+    "version": "1.0.0",
+    "template": "blank",
+    "domain": "app.tunova.com"
+  },
+  "pages": [
+    {
+      "name": "Boot Screen",
+      "type": "page",
+      "slug": "boot",
+      "elements": [
+        {
+          "type": "html",
+          "content": "boot-sequence.html",
+          "full_screen": true
+        }
+      ]
+    },
+    {
+      "name": "Desktop",
+      "type": "page",
+      "slug": "desktop",
+      "elements": [
+        {
+          "type": "group",
+          "name": "Desktop Background",
+          "style": "desktop-wallpaper",
+          "children": [
+            {
+              "type": "html",
+              "content": "neon-grid-background.html"
+            },
+            {
+              "type": "repeating_group",
+              "name": "Desktop Icons",
+              "data_source": "Desktop Icons",
+              "layout": "fixed",
+              "children": [
+                {
+                  "type": "group",
+                  "name": "Icon",
+                  "events": {
+                    "double_click": "Open Application"
+                  },
+                  "children": [
+                    {
+                      "type": "icon",
+                      "source": "Current cell's Icon"
+                    },
+                    {
+                      "type": "text",
+                      "content": "Current cell's Title",
+                      "style": "icon-label"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "name": "Taskbar",
+          "style": "win95-taskbar",
+          "children": [
+            {
+              "type": "button",
+              "text": "Start",
+              "style": "start-button",
+              "events": {
+                "click": "Show Start Menu"
+              }
+            },
+            {
+              "type": "repeating_group",
+              "name": "Running Apps",
+              "data_source": "Open Windows",
+              "layout": "horizontal",
+              "children": [
+                {
+                  "type": "button",
+                  "text": "Current cell's Title",
+                  "style": "taskbar-item",
+                  "events": {
+                    "click": "Focus Window"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "name": "System Tray",
+              "style": "system-tray",
+              "children": [
+                {
+                  "type": "icon",
+                  "source": "volume-icon"
+                },
+                {
+                  "type": "icon",
+                  "source": "network-icon"
+                },
+                {
+                  "type": "text",
+                  "content": "Current date/time",
+                  "style": "clock"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Music Studio",
+      "type": "page",
+      "slug": "music-studio",
+      "elements": [
+        {
+          "type": "group",
+          "name": "DAW Interface",
+          "children": [
+            {
+              "type": "html",
+              "content": "16-track-mixer.html"
+            },
+            {
+              "type": "plugin",
+              "name": "Audio Recorder",
+              "plugin_id": "audio-recorder"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "NFT Gallery",
+      "type": "page",
+      "slug": "nft-gallery",
+      "elements": [
+        {
+          "type": "repeating_group",
+          "name": "NFT Grid",
+          "data_source": "User NFTs",
+          "layout": "grid",
+          "children": [
+            {
+              "type": "group",
+              "name": "Polaroid Frame",
+              "style": "polaroid-photo",
+              "children": [
+                {
+                  "type": "image",
+                  "source": "Current cell's Image"
+                },
+                {
+                  "type": "text",
+                  "content": "Current cell's Title"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gaming Console",
+      "type": "page",
+      "slug": "gaming",
+      "elements": [
+        {
+          "type": "group",
+          "name": "Console Interface",
+          "style": "retro-console",
+          "children": [
+            {
+              "type": "repeating_group",
+              "name": "Game Cartridges",
+              "data_source": "Available Games",
+              "layout": "grid",
+              "children": [
+                {
+                  "type": "group",
+                  "name": "Cartridge",
+                  "style": "game-cartridge",
+                  "events": {
+                    "click": "Launch Game"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "data_types": [
+    {
+      "name": "User",
+      "fields": [
+        {
+          "name": "email",
+          "type": "email",
+          "required": true
+        },
+        {
+          "name": "wallet_address",
+          "type": "text"
+        },
+        {
+          "name": "role",
+          "type": "option_set",
+          "options": ["Fan", "Artist", "Producer", "Investor"]
+        },
+        {
+          "name": "created_date",
+          "type": "date"
+        },
+        {
+          "name": "preferences",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "name": "Track",
+      "fields": [
+        {
+          "name": "title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "artist",
+          "type": "User"
+        },
+        {
+          "name": "file_url",
+          "type": "text"
+        },
+        {
+          "name": "ipfs_hash",
+          "type": "text"
+        },
+        {
+          "name": "metadata",
+          "type": "text"
+        },
+        {
+          "name": "nft_contract",
+          "type": "text"
+        },
+        {
+          "name": "token_id",
+          "type": "number"
+        },
+        {
+          "name": "created_date",
+          "type": "date"
+        }
+      ]
+    },
+    {
+      "name": "NFT",
+      "fields": [
+        {
+          "name": "contract_address",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "token_id",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "owner",
+          "type": "User"
+        },
+        {
+          "name": "metadata",
+          "type": "text"
+        },
+        {
+          "name": "image_url",
+          "type": "text"
+        },
+        {
+          "name": "price",
+          "type": "number"
+        },
+        {
+          "name": "currency",
+          "type": "option_set",
+          "options": ["TUNE", "NOVA", "ETH", "MATIC"]
+        },
+        {
+          "name": "listed",
+          "type": "yes/no"
+        },
+        {
+          "name": "created_date",
+          "type": "date"
+        }
+      ]
+    },
+    {
+      "name": "Desktop Icons",
+      "fields": [
+        {
+          "name": "title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "icon",
+          "type": "image"
+        },
+        {
+          "name": "position_x",
+          "type": "number"
+        },
+        {
+          "name": "position_y",
+          "type": "number"
+        },
+        {
+          "name": "action",
+          "type": "text"
+        },
+        {
+          "name": "user",
+          "type": "User"
+        }
+      ]
+    },
+    {
+      "name": "Open Windows",
+      "fields": [
+        {
+          "name": "title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "page_url",
+          "type": "text"
+        },
+        {
+          "name": "position_x",
+          "type": "number"
+        },
+        {
+          "name": "position_y",
+          "type": "number"
+        },
+        {
+          "name": "width",
+          "type": "number"
+        },
+        {
+          "name": "height",
+          "type": "number"
+        },
+        {
+          "name": "minimized",
+          "type": "yes/no"
+        },
+        {
+          "name": "maximized",
+          "type": "yes/no"
+        },
+        {
+          "name": "z_index",
+          "type": "number"
+        },
+        {
+          "name": "user",
+          "type": "User"
+        }
+      ]
+    },
+    {
+      "name": "Game Score",
+      "fields": [
+        {
+          "name": "game_name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "player",
+          "type": "User"
+        },
+        {
+          "name": "score",
+          "type": "number"
+        },
+        {
+          "name": "level",
+          "type": "number"
+        },
+        {
+          "name": "play_date",
+          "type": "date"
+        }
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "name": "User Login",
+      "trigger": "Page Load",
+      "conditions": [
+        {
+          "field": "Current User",
+          "operator": "is empty"
+        }
+      ],
+      "actions": [
+        {
+          "type": "Show Popup",
+          "popup": "Login Modal"
+        }
+      ]
+    },
+    {
+      "name": "Web3 Wallet Connect",
+      "trigger": "Button Click",
+      "actions": [
+        {
+          "type": "Run JavaScript",
+          "code": "connectWallet()"
+        },
+        {
+          "type": "Make Changes to Thing",
+          "thing": "Current User",
+          "changes": {
+            "wallet_address": "Result of Step 1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Open Application",
+      "trigger": "Double Click",
+      "actions": [
+        {
+          "type": "Create Thing",
+          "thing": "Open Windows",
+          "values": {
+            "title": "Current cell's Title",
+            "page_url": "Current cell's Action",
+            "position_x": 100,
+            "position_y": 100,
+            "width": 800,
+            "height": 600,
+            "user": "Current User"
+          }
+        },
+        {
+          "type": "Navigate",
+          "destination": "Current cell's Action"
+        }
+      ]
+    },
+    {
+      "name": "Window Management",
+      "trigger": "Button Click",
+      "actions": [
+        {
+          "type": "Run JavaScript",
+          "code": "windowManager.handleAction(this)"
+        }
+      ]
+    },
+    {
+      "name": "NFT Mint",
+      "trigger": "Button Click",
+      "actions": [
+        {
+          "type": "API Connector",
+          "api": "Moralis NFT API",
+          "endpoint": "mint",
+          "parameters": {
+            "metadata": "Current Track's metadata",
+            "to_address": "Current User's wallet_address"
+          }
+        },
+        {
+          "type": "Create Thing",
+          "thing": "NFT",
+          "values": {
+            "contract_address": "Result of Step 1's contract",
+            "token_id": "Result of Step 1's token_id",
+            "owner": "Current User"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Real-time Price Update",
+      "trigger": "Page Load",
+      "actions": [
+        {
+          "type": "API Connector",
+          "api": "Tunova Price API",
+          "endpoint": "prices",
+          "repeat_every": 30
+        },
+        {
+          "type": "Run JavaScript",
+          "code": "updatePriceTicker()"
+        }
+      ]
+    }
+  ],
+  "plugins": [
+    {
+      "name": "Web3 Connector",
+      "description": "MetaMask and WalletConnect integration",
+      "elements": [
+        {
+          "name": "Connect Wallet Button",
+          "type": "button"
+        },
+        {
+          "name": "Wallet Address Display",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "name": "Audio Player",
+      "description": "Retro cassette-style audio player",
+      "elements": [
+        {
+          "name": "Cassette Player",
+          "type": "audio_player"
+        },
+        {
+          "name": "VU Meters",
+          "type": "visual"
+        }
+      ]
+    },
+    {
+      "name": "File Uploader",
+      "description": "IPFS file upload with Pinata",
+      "elements": [
+        {
+          "name": "Upload Area",
+          "type": "file_uploader"
+        },
+        {
+          "name": "Progress Bar",
+          "type": "progress"
+        }
+      ]
+    },
+    {
+      "name": "Chart.js",
+      "description": "Analytics and data visualization",
+      "elements": [
+        {
+          "name": "Price Chart",
+          "type": "chart"
+        },
+        {
+          "name": "User Stats",
+          "type": "chart"
+        }
+      ]
+    }
+  ],
+  "api_connections": [
+    {
+      "name": "Tunova API",
+      "base_url": "https://api.tunova.app",
+      "authentication": "Bearer Token",
+      "endpoints": [
+        {
+          "name": "Get Prices",
+          "method": "GET",
+          "path": "/prices"
+        },
+        {
+          "name": "Register User",
+          "method": "POST",
+          "path": "/register"
+        },
+        {
+          "name": "Get User Count",
+          "method": "GET",
+          "path": "/user-count"
+        }
+      ]
+    },
+    {
+      "name": "Moralis API",
+      "base_url": "https://deep-index.moralis.io/api/v2",
+      "authentication": "X-API-Key",
+      "endpoints": [
+        {
+          "name": "Get NFTs",
+          "method": "GET",
+          "path": "/[address]/nft"
+        },
+        {
+          "name": "Mint NFT",
+          "method": "POST",
+          "path": "/nft/mint"
+        }
+      ]
+    },
+    {
+      "name": "Supabase API",
+      "base_url": "https://your-project.supabase.co/rest/v1",
+      "authentication": "Bearer Token",
+      "endpoints": [
+        {
+          "name": "Get Tracks",
+          "method": "GET",
+          "path": "/tracks"
+        },
+        {
+          "name": "Create Track",
+          "method": "POST",
+          "path": "/tracks"
+        }
+      ]
+    }
+  ],
+  "styles": {
+    "win95-window": {
+      "border": "2px outset #c0c0c0",
+      "background": "#c0c0c0",
+      "box-shadow": "2px 2px 4px rgba(0,0,0,0.3)",
+      "font-family": "'MS Sans Serif', sans-serif",
+      "font-size": "11px"
+    },
+    "win95-titlebar": {
+      "background": "linear-gradient(90deg, #000080, #0000ff)",
+      "color": "white",
+      "padding": "2px 4px",
+      "font-weight": "bold",
+      "display": "flex",
+      "justify-content": "space-between"
+    },
+    "win95-button": {
+      "border": "1px outset #c0c0c0",
+      "background": "#c0c0c0",
+      "padding": "2px 8px",
+      "font-size": "11px",
+      "cursor": "pointer"
+    },
+    "neon-glow": {
+      "filter": "drop-shadow(0 0 5px currentColor)",
+      "animation": "pulse 2s ease-in-out infinite alternate"
+    },
+    "desktop-wallpaper": {
+      "background": "url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\"><rect width=\"20\" height=\"20\" fill=\"%23001100\"/><rect width=\"1\" height=\"20\" fill=\"%2300ff0020\"/><rect width=\"20\" height=\"1\" fill=\"%2300ff0020\"/></svg>')",
+      "position": "fixed",
+      "top": "0",
+      "left": "0",
+      "width": "100%",
+      "height": "100%"
+    },
+    "win95-taskbar": {
+      "position": "fixed",
+      "bottom": "0",
+      "left": "0",
+      "width": "100%",
+      "height": "30px",
+      "background": "#c0c0c0",
+      "border-top": "1px solid #dfdfdf",
+      "display": "flex",
+      "align-items": "center",
+      "padding": "0 4px",
+      "z-index": "1000"
+    },
+    "polaroid-photo": {
+      "background": "white",
+      "padding": "10px 10px 40px 10px",
+      "box-shadow": "0 4px 8px rgba(0,0,0,0.3)",
+      "transform": "rotate(-2deg)",
+      "transition": "transform 0.3s ease"
+    },
+    "retro-console": {
+      "background": "#333",
+      "border": "4px solid #666",
+      "border-radius": "10px",
+      "padding": "20px"
+    }
+  },
+  "custom_code": {
+    "header": [
+      "<link href='https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap' rel='stylesheet'>",
+      "<script src='https://unpkg.com/tone@latest/build/Tone.js'></script>",
+      "<script src='https://cdn.jsdelivr.net/npm/chart.js'></script>",
+      "<style>",
+      "@keyframes pulse {",
+      "  from { filter: drop-shadow(0 0 5px currentColor); }",
+      "  to { filter: drop-shadow(0 0 15px currentColor); }",
+      "}",
+      ".scanlines::before {",
+      "  content: '';",
+      "  position: fixed;",
+      "  top: 0;",
+      "  left: 0;",
+      "  width: 100%;",
+      "  height: 100%;",
+      "  background: linear-gradient(transparent 50%, rgba(0,255,0,0.03) 50%);",
+      "  background-size: 100% 4px;",
+      "  pointer-events: none;",
+      "  z-index: 1000;",
+      "}",
+      "</style>"
+    ],
+    "body": [
+      "<script src='/js/window-manager.js'></script>",
+      "<script src='/js/desktop-icons.js'></script>",
+      "<script src='/js/audio-effects.js'></script>",
+      "<script>",
+      "// Initialize desktop environment",
+      "document.addEventListener('DOMContentLoaded', function() {",
+      "  initializeDesktop();",
+      "  startPriceTicker();",
+      "  loadUserPreferences();",
+      "});",
+      "</script>"
+    ]
+  },
+  "responsive": {
+    "breakpoints": {
+      "mobile": "768px",
+      "tablet": "1024px",
+      "desktop": "1200px"
+    },
+    "mobile_adaptations": {
+      "taskbar_height": "40px",
+      "icon_size": "48px",
+      "window_min_width": "300px",
+      "touch_targets": "44px"
+    }
+  },
+  "performance": {
+    "lazy_loading": true,
+    "image_optimization": true,
+    "code_splitting": true,
+    "caching_strategy": "aggressive"
+  },
+  "security": {
+    "content_security_policy": true,
+    "xss_protection": true,
+    "secure_headers": true,
+    "input_validation": true
+  }
+}

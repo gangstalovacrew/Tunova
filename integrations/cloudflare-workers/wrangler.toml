@@ -1,0 +1,52 @@
+name = "tunova-api"
+main = "src/index.js"
+compatibility_date = "2023-10-01"
+
+# Environment variables
+[env.production.vars]
+ENVIRONMENT = "production"
+CORS_ORIGIN = "https://tunova.app"
+
+[env.staging.vars]
+ENVIRONMENT = "staging"
+CORS_ORIGIN = "https://staging.tunova.app"
+
+# KV Namespaces for data storage
+[[kv_namespaces]]
+binding = "TUNOVA_KV"
+id = "your_kv_namespace_id"
+preview_id = "your_preview_kv_namespace_id"
+
+# Durable Objects for real-time features
+[[durable_objects.bindings]]
+name = "PRICE_TICKER"
+class_name = "PriceTicker"
+
+[[durable_objects.bindings]]
+name = "USER_COUNTER"
+class_name = "UserCounter"
+
+# WebSocket support for real-time price updates
+[[services]]
+binding = "WEBSOCKET_SERVICE"
+service = "tunova-websocket"
+
+# Scheduled events for price updates
+[[triggers]]
+crons = ["*/30 * * * *"]  # Every 30 seconds
+
+# Routes
+[routes]
+pattern = "api.tunova.app/*"
+zone_name = "tunova.app"
+
+# Build configuration
+[build]
+command = "npm run build"
+cwd = "src"
+
+# Miniflare configuration for local development
+[miniflare]
+kv_persist = true
+durable_objects_persist = true
+cache_persist = true

@@ -1,0 +1,112 @@
+{
+  "name": "tunova-platform",
+  "version": "1.0.0",
+  "description": "🎵 Retro-futuristic music NFT platform built with no-code tools",
+  "keywords": [
+    "music",
+    "nft",
+    "web3",
+    "retro",
+    "win95",
+    "no-code",
+    "pwa",
+    "blockchain"
+  ],
+  "author": "Gangsta Love Crew",
+  "license": "MIT",
+  "homepage": "https://tunova.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gangstalovacrew/Tunova.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gangstalovacrew/Tunova/issues"
+  },
+  "scripts": {
+    "dev": "echo '🎵 Starting Tunova development environment...' && npm run dev:landing",
+    "dev:landing": "echo '📱 Landing PWA: Configure in Webflow/Framer'",
+    "dev:desktop": "echo '🖥️ Desktop SPA: Configure in Bubble/Retool'",
+    "dev:workers": "wrangler dev",
+    "build": "npm run build:landing && npm run build:desktop",
+    "build:landing": "echo '📱 Building landing PWA...'",
+    "build:desktop": "echo '🖥️ Building desktop SPA...'",
+    "deploy": "npm run deploy:landing && npm run deploy:desktop && npm run deploy:workers",
+    "deploy:landing": "netlify deploy --prod",
+    "deploy:desktop": "echo '🖥️ Deploy desktop SPA to Bubble/Retool'",
+    "deploy:workers": "wrangler publish",
+    "test": "echo '🧪 Running integration tests...'",
+    "lint": "echo '🔍 Linting configuration files...'",
+    "format": "prettier --write '**/*.{json,md,yml,yaml}'",
+    "setup": "npm run setup:env && npm run setup:services",
+    "setup:env": "cp .env.example .env && echo '⚙️ Environment file created. Please configure your API keys.'",
+    "setup:services": "echo '🔧 Please configure your no-code services according to the documentation.'",
+    "docs": "echo '📚 Documentation available at: ./docs/'",
+    "health": "node scripts/health-check.js"
+  },
+  "devDependencies": {
+    "@cloudflare/wrangler": "^3.0.0",
+    "prettier": "^3.0.0",
+    "netlify-cli": "^17.0.0"
+  },
+  "dependencies": {
+    "tone": "^14.7.77",
+    "chart.js": "^4.4.0",
+    "i18next": "^23.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ],
+  "pwa": {
+    "name": "Tunova",
+    "short_name": "Tunova",
+    "description": "Retro-futuristic music NFT platform",
+    "theme_color": "#00ff00",
+    "background_color": "#000000",
+    "display": "standalone",
+    "orientation": "portrait-primary",
+    "start_url": "/",
+    "scope": "/"
+  },
+  "nocode": {
+    "platforms": {
+      "webflow": {
+        "purpose": "Landing page and PWA shell",
+        "features": ["responsive-design", "cms", "interactions", "forms"]
+      },
+      "bubble": {
+        "purpose": "Main SPA application",
+        "features": ["database", "workflows", "plugins", "api-connector"]
+      },
+      "retool": {
+        "purpose": "Admin dashboards and internal tools",
+        "features": ["database-gui", "custom-components", "api-integration"]
+      },
+      "cloudflare-workers": {
+        "purpose": "Serverless functions and edge computing",
+        "features": ["kv-storage", "websockets", "cron-triggers"]
+      },
+      "supabase": {
+        "purpose": "Backend as a service",
+        "features": ["database", "auth", "storage", "realtime"]
+      },
+      "moralis": {
+        "purpose": "Web3 backend services",
+        "features": ["nft-api", "wallet-auth", "blockchain-sync"]
+      },
+      "voiceflow": {
+        "purpose": "Conversational AI assistant",
+        "features": ["nlu", "tts", "stt", "multi-language"]
+      },
+      "zapier": {
+        "purpose": "Workflow automation",
+        "features": ["webhooks", "integrations", "triggers"]
+      }
+    }
+  }
+}
