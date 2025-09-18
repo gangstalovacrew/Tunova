@@ -1,0 +1,291 @@
+{
+  "project": {
+    "name": "Tunova Landing PWA",
+    "description": "Win95 retro-futuristic landing page with pre-registration",
+    "domain": "landing.tunova.app",
+    "template": "blank"
+  },
+  "pages": [
+    {
+      "name": "Home",
+      "slug": "/",
+      "title": "Tunova - Enter the Retro Future of Music",
+      "description": "Join the retro-futuristic music NFT revolution. Pre-register now for exclusive access to Tunova's Win95-inspired platform.",
+      "keywords": "music, nft, retro, win95, web3, blockchain, tunova"
+    },
+    {
+      "name": "Privacy Policy",
+      "slug": "/privacy",
+      "title": "Privacy Policy - Tunova",
+      "description": "Privacy policy for Tunova platform users and pre-registrants."
+    },
+    {
+      "name": "Terms of Service",
+      "slug": "/terms",
+      "title": "Terms of Service - Tunova",
+      "description": "Terms of service for Tunova platform usage and NFT transactions."
+    }
+  ],
+  "collections": [
+    {
+      "name": "Pre-registrations",
+      "slug": "pre-registrations",
+      "fields": [
+        {
+          "name": "Email",
+          "slug": "email",
+          "type": "email",
+          "required": true
+        },
+        {
+          "name": "Role",
+          "slug": "role",
+          "type": "option",
+          "options": ["Fan", "Artist", "Producer", "Investor"],
+          "required": true
+        },
+        {
+          "name": "Wallet Address",
+          "slug": "wallet-address",
+          "type": "plain-text",
+          "required": false
+        },
+        {
+          "name": "Referral Code",
+          "slug": "referral-code",
+          "type": "plain-text",
+          "required": false
+        },
+        {
+          "name": "Registration Date",
+          "slug": "registration-date",
+          "type": "date-time",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "name": "Header",
+      "elements": [
+        {
+          "type": "navbar",
+          "brand": "TUNOVA",
+          "links": [
+            { "text": "Features", "href": "#features" },
+            { "text": "Roadmap", "href": "#roadmap" },
+            { "text": "Community", "href": "#community" }
+          ]
+        },
+        {
+          "type": "theme-switcher",
+          "variants": ["day-classic", "day-vibrant", "night-dark", "night-matrix"]
+        }
+      ]
+    },
+    {
+      "name": "Hero Section",
+      "elements": [
+        {
+          "type": "heading",
+          "text": "INSERT COIN",
+          "class": "insert-coin",
+          "animation": "blink"
+        },
+        {
+          "type": "subheading",
+          "text": "The Future of Music is Retro",
+          "class": "neon-glow"
+        },
+        {
+          "type": "button",
+          "text": "ENTER THE GRID",
+          "action": "openPreRegModal",
+          "class": "cta-button neon-glow"
+        }
+      ]
+    },
+    {
+      "name": "Features Grid",
+      "layout": "grid-4",
+      "items": [
+        {
+          "icon": "🎵",
+          "title": "Music NFTs",
+          "description": "Mint and trade retro-styled music NFTs with cassette and VHS aesthetics"
+        },
+        {
+          "icon": "🎮",
+          "title": "Retro Gaming",
+          "description": "Play music-themed minigames in our authentic Win95 gaming console"
+        },
+        {
+          "icon": "🔗",
+          "title": "Web3 Integration",
+          "description": "Seamless wallet connection with MetaMask and WalletConnect support"
+        },
+        {
+          "icon": "👥",
+          "title": "Multi-Role Platform",
+          "description": "Tailored experiences for Fans, Artists, Producers, and Investors"
+        }
+      ]
+    },
+    {
+      "name": "Pre-Registration Modal",
+      "type": "modal",
+      "trigger": "cta-button",
+      "form": {
+        "fields": [
+          {
+            "name": "email",
+            "type": "email",
+            "placeholder": "your.email@domain.com",
+            "required": true,
+            "validation": "email"
+          },
+          {
+            "name": "password",
+            "type": "password",
+            "placeholder": "Create password",
+            "required": false,
+            "note": "Optional if using Web3 wallet"
+          },
+          {
+            "name": "role",
+            "type": "select",
+            "options": [
+              { "value": "Fan", "text": "🎵 Fan - Discover & collect music" },
+              { "value": "Artist", "text": "🎤 Artist - Create & mint tracks" },
+              { "value": "Producer", "text": "🎛️ Producer - Mix & collaborate" },
+              { "value": "Investor", "text": "💰 Investor - Fund & profit" }
+            ],
+            "required": true
+          },
+          {
+            "name": "captcha",
+            "type": "text",
+            "placeholder": "5 + 3 = ?",
+            "required": true,
+            "validation": "captcha"
+          }
+        ],
+        "buttons": [
+          {
+            "text": "🔗 Connect Wallet",
+            "type": "button",
+            "action": "connectWallet",
+            "class": "wallet-connect"
+          },
+          {
+            "text": "REGISTER",
+            "type": "submit",
+            "class": "submit-button neon-glow"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Price Ticker",
+      "type": "ticker",
+      "items": [
+        {
+          "symbol": "TUNE",
+          "price": "$0.00",
+          "change": "+0.00%"
+        },
+        {
+          "symbol": "NOVA",
+          "price": "$0.00",
+          "change": "+0.00%"
+        }
+      ],
+      "update_interval": 30000
+    },
+    {
+      "name": "Footer",
+      "elements": [
+        {
+          "type": "social-links",
+          "platforms": ["twitter", "discord", "telegram", "github"]
+        },
+        {
+          "type": "ascii-art",
+          "text": "░▒▓█ 𝔫𝓞 𝓐𝔡𝓢... 🆃🆄🅽🅾🆅🅰 █▓▒░"
+        },
+        {
+          "type": "legal-links",
+          "links": [
+            { "text": "Privacy Policy", "href": "/privacy" },
+            { "text": "Terms of Service", "href": "/terms" },
+            { "text": "Cookie Policy", "href": "/cookies" }
+          ]
+        }
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "trigger": "page-load",
+      "action": "start-theme-rotation",
+      "interval": 10000
+    },
+    {
+      "trigger": "scroll",
+      "action": "parallax-grid",
+      "offset": 0.5
+    },
+    {
+      "trigger": "hover",
+      "target": ".neon-glow",
+      "action": "intensify-glow"
+    },
+    {
+      "trigger": "click",
+      "target": ".insert-coin",
+      "action": "play-coin-sound"
+    }
+  ],
+  "custom_code": {
+    "head": [
+      "<link href='https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap' rel='stylesheet'>",
+      "<script src='https://unpkg.com/tone@latest/build/Tone.js'></script>",
+      "<meta name='theme-color' content='#00ff00'>",
+      "<link rel='manifest' href='/manifest.json'>"
+    ],
+    "body": [
+      "<script src='/js/web3-integration.js'></script>",
+      "<script src='/js/theme-switcher.js'></script>",
+      "<script src='/js/price-ticker.js'></script>"
+    ]
+  },
+  "seo": {
+    "meta_title": "Tunova - Retro-Futuristic Music NFT Platform",
+    "meta_description": "Enter the grid and discover the future of music NFTs with Tunova's Win95-inspired platform. Pre-register now for exclusive early access.",
+    "og_title": "Tunova - The Future of Music is Retro",
+    "og_description": "Join the retro-futuristic music revolution. Mint, trade, and discover music NFTs in our nostalgic Win95 environment.",
+    "og_image": "/images/og-tunova-preview.png",
+    "twitter_card": "summary_large_image",
+    "canonical_url": "https://tunova.app"
+  },
+  "performance": {
+    "lazy_loading": true,
+    "image_optimization": true,
+    "minify_css": true,
+    "minify_js": true,
+    "gzip_compression": true
+  },
+  "analytics": {
+    "google_analytics": "G-XXXXXXXXXX",
+    "mixpanel": "your_mixpanel_token",
+    "custom_events": [
+      "pre_registration_start",
+      "wallet_connect_attempt",
+      "theme_switch",
+      "form_submission",
+      "modal_open",
+      "modal_close"
+    ]
+  }
+}
